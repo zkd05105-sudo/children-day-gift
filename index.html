@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="儿童节互动祝福网页，基于 HTML5、CSS3、原生 JavaScript 和 Canvas 实现礼物拆箱、多屏翻页、回忆卡片、兑换卡、打字机祝福和接糖果小游戏。">
+<meta name="keywords" content="儿童节互动祝福网页,Children's Day Interactive Greeting Page,HTML5,CSS3,JavaScript,Canvas 小游戏,前端作品,互动模板">
+<meta name="author" content="一米八的大帅哥">
+<meta property="og:title" content="Children's Day Interactive Greeting Page">
+<meta property="og:description" content="An interactive greeting page built with HTML5, CSS3, vanilla JavaScript and Canvas.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Children's Day Interactive Greeting Page">
+<meta name="twitter:description" content="An interactive greeting page built with HTML5, CSS3, vanilla JavaScript and Canvas.">
+<!-- Optional: add assets/images/favicon.png and assets/images/preview-home.png before enabling icon or social preview image links. -->
+<title>儿童节互动祝福网页 | Children's Day Interactive Greeting Page</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+<header class="site-controls" aria-label="页面控制区">
+
+<!-- 进度条 -->
+<div class="page-progress" id="pageProgress"></div>
+
+<!-- 音乐按钮 -->
+<button class="music-btn" id="musicBtn" title="播放/暂停背景音乐" aria-label="播放/暂停背景音乐">
+  <i class="fa fa-music" id="musicIcon"></i>
+</button>
+<audio id="bgMusic" preload="none" loop><source src="" id="musicSource"></audio>
+<span class="music-tip" id="musicTip">🎵 背景音乐</span>
+
+<!-- 页面指示器 -->
+<nav class="page-indicator" id="pageIndicator" aria-label="页面导航">
+  <button class="page-dot active" type="button" data-page="0" title="惊喜拆箱" aria-label="前往惊喜拆箱"></button>
+  <button class="page-dot" type="button" data-page="1" title="童年趣事" aria-label="前往童年趣事"></button>
+  <button class="page-dot" type="button" data-page="2" title="兑换商店" aria-label="前往兑换商店"></button>
+  <button class="page-dot" type="button" data-page="3" title="想对你说" aria-label="前往想对你说"></button>
+  <button class="page-dot" type="button" data-page="4" title="接糖果游戏" aria-label="前往接糖果游戏"></button>
+  <button class="page-dot" type="button" data-page="5" title="不被定义的未来" aria-label="前往不被定义的未来"></button>
+</nav>
+
+<!-- 翻页指引按钮 -->
+<button class="nav-btn nav-btn-prev" id="navPrev" title="上一页" aria-label="上一页">
+  <i class="fa fa-chevron-left"></i>
+</button>
+<button class="nav-btn nav-btn-next" id="navNext" title="下一页" aria-label="下一页">
+  <i class="fa fa-chevron-right"></i>
+</button>
+<span class="nav-hint" id="navHint">点击翻页</span>
+
+<!-- 卡片详情弹窗 -->
+<div class="card-modal-overlay" id="cardModalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+  <div class="card-modal" id="cardModal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭卡片详情">&times;</button>
+    <div class="modal-img" id="modalImg">🎨</div>
+    <div class="modal-body">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- 游戏胜利弹窗 -->
+<div class="win-overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-describedby="winDesc">
+  <div class="win-dialog">
+    <i class="fa fa-trophy"></i>
+    <h2 id="winTitle">🎉 恭喜你获得<br>"最佳大朋友"称号！</h2>
+    <p id="winDesc">奖励奶茶一杯！🍹<br>凭此弹窗截图找「一米八的大帅哥」兑换</p>
+    <div class="win-actions">
+      <button class="btn-primary" id="btnRestartWin" type="button"><i class="fa fa-refresh"></i> 再来一局</button>
+      <button class="btn-secondary" id="btnNextFromWin" type="button"><i class="fa fa-arrow-right"></i> 下一页</button>
+    </div>
+  </div>
+</div>
+
+</header>
+
+<!-- ==================== 翻页容器 ==================== -->
+<main class="page-wrapper" id="pageWrapper">
+
+<!-- ====== 第一屏 ====== -->
+<section class="section active" id="section1" data-index="0" aria-labelledby="section1-title">
+  <div class="cloud" style="top:10%;left:-150px;animation:floatCloud 25s linear infinite;"></div>
+  <div class="cloud" style="top:20%;right:-150px;animation:floatCloudSlow 30s linear infinite;width:90px;height:40px;"></div>
+  <div class="cloud" style="top:60%;left:-100px;animation:floatCloud 35s linear infinite;width:90px;height:40px;animation-delay:8s;"></div>
+  <div class="rainbow" style="top:5%;right:10%;transform:rotate(-15deg);"></div>
+  <div class="rainbow" style="bottom:10%;left:5%;transform:rotate(10deg);width:160px;height:80px;"></div>
+  <div class="candy" style="top:15%;left:15%;">🍬</div>
+  <div class="candy" style="top:70%;right:10%;animation-delay:2s;">🍭</div>
+  <div class="candy" style="top:30%;right:20%;animation-delay:4s;font-size:1.5rem;">🍪</div>
+
+  <button class="package" id="packageBox" type="button" title="点我打开礼物！" aria-label="打开六一礼包"><i class="fa fa-gift"></i></button>
+  <div class="package-label" id="packageLabel">👆 点我拆开礼物！</div>
+
+  <div class="post-explode" id="postExplode">
+    <h1 class="title-font hero-title" id="section1-title">
+      🎉 叮咚！你的大学大朋友<br>六一礼包已送达
+    </h1>
+    <p class="hero-copy">
+      来自 <strong class="hero-name">一米八的大帅哥</strong> 的节日投喂
+    </p>
+    <button class="btn-primary" id="btnOpenJourney" type="button">🚀 开启快乐之旅</button>
+  </div>
+  <div id="particleContainer"></div>
+</section>
+
+<!-- ====== 第二屏：童年趣事 ====== -->
+<section class="section next" id="section2" data-index="1" aria-labelledby="section2-title">
+  <!-- 氛围漂浮：爱心/糖果/星星 -->
+  <span class="float-decor" style="left:5%;top:90%;--fdur:10s;animation-duration:10s;animation-delay:0s;font-size:1.2rem;">💕</span>
+  <span class="float-decor" style="left:15%;top:85%;--fdur:12s;animation-duration:12s;animation-delay:2s;font-size:1rem;">🍬</span>
+  <span class="float-decor" style="left:30%;top:92%;--fdur:9s;animation-duration:9s;animation-delay:4s;font-size:1.1rem;">⭐</span>
+  <span class="float-decor" style="left:55%;top:88%;--fdur:11s;animation-duration:11s;animation-delay:1s;font-size:1rem;">💖</span>
+  <span class="float-decor" style="left:70%;top:93%;--fdur:10s;animation-duration:10s;animation-delay:3s;font-size:1.2rem;">🍭</span>
+  <span class="float-decor" style="left:85%;top:87%;--fdur:13s;animation-duration:13s;animation-delay:5s;font-size:1rem;">✨</span>
+  <h2 class="title-font section-title" id="section2-title">
+    🎈 属于你的童年趣事
+  </h2>
+  <p class="section-subtitle">
+    藏在回忆里的美好，永远闪闪发光
+  </p>
+  <div class="memory-grid">
+    <div class="memory-card" data-card="0" role="button" tabindex="0" aria-label="打开干脆面水浒卡回忆">
+      <i class="fa fa-address-card-o"></i>
+      <h3>小时候攒了一整本的<br>干脆面水浒卡</h3>
+    </div>
+    <div class="memory-card" data-card="1" role="button" tabindex="0" aria-label="打开喜羊羊与灰太狼回忆">
+      <i class="fa fa-television"></i>
+      <h3>放学必看的<br>《喜羊羊与灰太狼》</h3>
+    </div>
+    <div class="memory-card" data-card="2" role="button" tabindex="0" aria-label="打开老冰棍和辣条回忆">
+      <i class="fa fa-spoon"></i>
+      <h3>五毛钱一根的<br>老冰棍和辣条</h3>
+    </div>
+    <div class="memory-card" data-card="3" role="button" tabindex="0" aria-label="打开跳皮筋丢沙包回忆">
+      <i class="fa fa-futbol-o"></i>
+      <h3>跳皮筋、丢沙包、捉迷藏</h3>
+    </div>
+    <div class="memory-card" data-card="4" role="button" tabindex="0" aria-label="打开传小纸条回忆">
+      <i class="fa fa-envelope-o"></i>
+      <h3>上课偷偷传小纸条<br>的紧张刺激</h3>
+    </div>
+    <div class="memory-card" data-card="5" role="button" tabindex="0" aria-label="打开大大泡泡糖回忆">
+      <i class="fa fa-shopping-cart"></i>
+      <h3>攒零花钱去小卖部<br>买大大泡泡糖</h3>
+    </div>
+    <div class="memory-card" data-card="6" role="button" tabindex="0" aria-label="打开偷偷看电视回忆">
+      <i class="fa fa-desktop"></i>
+      <h3>周末偷偷看电视<br>怕被爸妈发现</h3>
+    </div>
+    <div class="memory-card" data-card="7" role="button" tabindex="0" aria-label="打开踩水坑回忆">
+      <i class="fa fa-tint"></i>
+      <h3>下雨天踩水坑<br>溅了一身泥巴</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 第三屏：兑换商店 ====== -->
+<section class="section next" id="section3" data-index="2" aria-labelledby="section3-title">
+  <!-- 氛围漂浮：金币/奶茶/气泡 -->
+  <span class="float-decor" style="left:8%;top:90%;--fdur:10s;animation-duration:10s;animation-delay:0s;font-size:1.2rem;">🪙</span>
+  <span class="float-decor" style="left:22%;top:88%;--fdur:11s;animation-duration:11s;animation-delay:1.5s;font-size:1rem;">🧋</span>
+  <span class="float-decor" style="left:42%;top:93%;--fdur:9s;animation-duration:9s;animation-delay:3s;font-size:1.1rem;">💬</span>
+  <span class="float-decor" style="left:62%;top:86%;--fdur:12s;animation-duration:12s;animation-delay:0.8s;font-size:1rem;">🪙</span>
+  <span class="float-decor" style="left:78%;top:91%;--fdur:10s;animation-duration:10s;animation-delay:4s;font-size:1.1rem;">🧋</span>
+  <span class="float-decor" style="left:90%;top:89%;--fdur:11s;animation-duration:11s;animation-delay:2.5s;font-size:1rem;">💬</span>
+  <h2 class="title-font section-title" id="section3-title">
+    🏪 六一快乐兑换商店
+  </h2>
+  <p class="section-note">
+    点击卡片查看兑换内容 · 本学期内有效
+  </p>
+  <p class="section-warning">
+    ⚠️ 三选一，不准贪心！
+  </p>
+  <div class="voucher-grid">
+    <div class="flip-card" data-flip="0" role="button" tabindex="0" aria-label="翻转奶茶一杯兑换卡">
+      <div class="flip-card-inner">
+        <div class="flip-card-front"><i class="fa fa-coffee"></i><h3>🧋 奶茶一杯</h3><span class="flip-hint">点击翻转查看详情</span></div>
+        <div class="flip-card-back"><p>全糖加冰，我买单！<br>口味任选，加料自由<br>下课一起去奶茶店 🏃</p><span class="expiry">📅 本学期内有效</span></div>
+      </div>
+    </div>
+    <div class="flip-card" data-flip="1" role="button" tabindex="0" aria-label="翻转吐槽树洞兑换卡">
+      <div class="flip-card-inner">
+        <div class="flip-card-front"><i class="fa fa-phone"></i><h3>📞 吐槽树洞 24h</h3><span class="flip-hint">点击翻转查看详情</span></div>
+        <div class="flip-card-back"><p>24 小时在线接听吐槽<br>不批判、不敷衍、不截屏<br>你想说的，我都认真听 💙</p><span class="expiry">📅 本学期内有效</span></div>
+      </div>
+    </div>
+    <div class="flip-card" data-flip="2" role="button" tabindex="0" aria-label="翻转作业报告紧急救援兑换卡">
+      <div class="flip-card-inner">
+        <div class="flip-card-front"><i class="fa fa-pencil-square-o"></i><h3>📝 作业/报告紧急救援</h3><span class="flip-hint">点击翻转查看详情</span></div>
+        <div class="flip-card-back"><p>DDL 前的救命稻草！<br>帮忙查资料、排版、校对<br>不限科目，尽力而为 💪</p><span class="expiry">📅 本学期内有效</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== 第四屏：想对你说 ====== -->
+<section class="section next" id="section4" data-index="3" aria-labelledby="section4-title">
+  <div class="star" style="top:10%;left:10%;font-size:1.2rem;">⭐</div>
+  <div class="star" style="top:20%;right:15%;font-size:0.9rem;animation-delay:0.5s;">✨</div>
+  <div class="star" style="top:60%;left:8%;font-size:1rem;animation-delay:1s;">🌟</div>
+  <div class="star" style="top:70%;right:10%;font-size:0.8rem;animation-delay:1.5s;">⭐</div>
+  <div class="star" style="top:40%;left:85%;font-size:1.1rem;animation-delay:0.8s;">✨</div>
+  <div style="font-size:1.5rem;position:absolute;top:15%;right:25%;opacity:0.3;pointer-events:none;">📖</div>
+  <div style="font-size:1.5rem;position:absolute;bottom:20%;left:12%;opacity:0.3;pointer-events:none;">🎓</div>
+  <!-- 氛围漂浮：星光/爱心/信纸 -->
+  <span class="float-decor" style="left:12%;top:88%;--fdur:14s;animation-duration:14s;animation-delay:0s;font-size:1rem;">💫</span>
+  <span class="float-decor" style="left:35%;top:92%;--fdur:12s;animation-duration:12s;animation-delay:3s;font-size:1.1rem;">💌</span>
+  <span class="float-decor" style="left:58%;top:85%;--fdur:13s;animation-duration:13s;animation-delay:5s;font-size:1rem;">💕</span>
+  <span class="float-decor" style="left:75%;top:90%;--fdur:11s;animation-duration:11s;animation-delay:1.5s;font-size:1rem;">✉️</span>
+  <h2 class="title-font section-title section-title-light" id="section4-title">
+    💌 想对你说的话
+  </h2>
+  <div class="typewriter-container" id="typewriterBox">
+    <p class="typewriter-line" id="typewriterLine"></p>
+  </div>
+</section>
+
+<!-- ====== 第五屏：接糖果游戏 ====== -->
+<section class="section next" id="section5" data-index="4" aria-labelledby="section5-title">
+  <!-- 氛围漂浮：糖果/气球/笑脸（叠加在现有 game-float-candy 之上） -->
+  <span class="float-decor" style="left:10%;top:88%;--fdur:10s;animation-duration:10s;animation-delay:0s;font-size:1.1rem;">🎈</span>
+  <span class="float-decor" style="left:30%;top:92%;--fdur:11s;animation-duration:11s;animation-delay:2s;font-size:1rem;">😊</span>
+  <span class="float-decor" style="left:50%;top:86%;--fdur:9s;animation-duration:9s;animation-delay:4s;font-size:1.2rem;">🍬</span>
+  <span class="float-decor" style="left:68%;top:91%;--fdur:12s;animation-duration:12s;animation-delay:1s;font-size:1rem;">🎈</span>
+  <span class="float-decor" style="left:82%;top:89%;--fdur:10s;animation-duration:10s;animation-delay:3s;font-size:1.1rem;">😄</span>
+  <h2 class="title-font section-title" id="section5-title">
+    🎮 六一小游戏：接糖果大挑战
+  </h2>
+  <p class="section-note">
+    使用键盘 ← → 方向键控制篮子，接到糖果得分，躲开炸弹！
+  </p>
+  <p class="game-goal">目标：100 分</p>
+  <p class="game-reward">
+    🎁 达到100分即可获得惊喜礼物！找<strong>一米八的大帅哥</strong>兑换～
+  </p>
+
+  <span class="game-float-candy" style="top:10%;left:8%;animation-delay:0s;">🍬</span>
+  <span class="game-float-candy" style="top:25%;right:6%;animation-delay:1.2s;">🍭</span>
+  <span class="game-float-candy" style="top:50%;left:4%;animation-delay:2.4s;font-size:1.4rem;">🍪</span>
+  <span class="game-float-candy" style="top:65%;right:10%;animation-delay:0.6s;">🧁</span>
+  <span class="game-float-candy" style="top:80%;left:12%;animation-delay:1.8s;font-size:1.3rem;">🍫</span>
+  <span class="game-float-candy" style="top:40%;right:3%;animation-delay:3s;font-size:1.5rem;">🍬</span>
+
+  <div class="game-stage">
+    <canvas id="gameCanvas" width="600" height="450"></canvas>
+    <!-- 游戏开始遮罩 -->
+    <div class="game-start-overlay" id="gameStartOverlay">
+      <div class="start-icon">🎮</div>
+      <span>准备好了吗？</span>
+      <button class="btn-primary btn-start-game" id="btnStartGame" type="button">
+        🎯 点击开始游戏
+      </button>
+    </div>
+  </div>
+
+  <div class="game-controls">
+    <kbd>←</kbd> <kbd>→</kbd> 移动篮子 &nbsp;|&nbsp;
+    得分 <span class="score-value" id="scoreDisplay">0</span> / 100
+  </div>
+  <button class="btn-primary game-restart" id="btnRestartGame" type="button">
+    <i class="fa fa-refresh"></i> 重新开始
+  </button>
+</section>
+
+<!-- ====== 第六屏：不被定义的未来 ====== -->
+<section class="section next" id="section6" data-index="5" aria-labelledby="section6-title">
+  <!-- 漂浮未来元素 -->
+  <span class="nostalgia-float" style="top:8%;left:6%;font-size:2.2rem;animation-delay:0s;">🚀</span>
+  <span class="nostalgia-float" style="top:15%;right:8%;font-size:2rem;animation-delay:1.5s;">💫</span>
+  <span class="nostalgia-float" style="top:45%;left:4%;font-size:1.8rem;animation-delay:3s;">🌍</span>
+  <span class="nostalgia-float" style="top:60%;right:5%;font-size:2.4rem;animation-delay:4.5s;">✨</span>
+  <span class="nostalgia-float" style="top:75%;left:10%;font-size:1.6rem;animation-delay:6s;">🛸</span>
+  <span class="nostalgia-float" style="top:30%;right:12%;font-size:2rem;animation-delay:2s;">⭐</span>
+  <!-- 纸屑粒子 -->
+  <span class="confetti-particle" style="top:10%;left:20%;width:8px;height:8px;background:#87CEEB;border-radius:50%;animation-delay:0s;"></span>
+  <span class="confetti-particle" style="top:25%;right:15%;width:6px;height:10px;background:#FFD700;border-radius:2px;animation-delay:1s;"></span>
+  <span class="confetti-particle" style="top:50%;left:30%;width:8px;height:8px;background:#fff;border-radius:50%;animation-delay:2s;"></span>
+  <span class="confetti-particle" style="top:70%;right:25%;width:7px;height:7px;background:#87CEEB;border-radius:3px;animation-delay:3.5s;"></span>
+  <span class="confetti-particle" style="top:40%;left:70%;width:6px;height:9px;background:#FFD700;border-radius:2px;animation-delay:5s;"></span>
+  <span class="confetti-particle" style="top:80%;left:50%;width:8px;height:6px;background:#fff;border-radius:50%;animation-delay:1.5s;"></span>
+
+  <h2 class="title-font section-title section-title-light" id="section6-title">
+    🚀 不被定义的未来
+  </h2>
+  <p class="future-subtitle">
+    你的未来，由你亲手绘制
+  </p>
+
+  <div class="future-grid">
+    <div class="future-card" data-future="0" role="button" tabindex="0" aria-label="打开环游世界未来愿望">
+      <i class="fa fa-globe"></i>
+      <h3>环游世界<br>打卡每一个角落</h3>
+    </div>
+    <div class="future-card" data-future="1" role="button" tabindex="0" aria-label="打开心仪 Offer 未来愿望">
+      <i class="fa fa-briefcase"></i>
+      <h3>拿下心仪的 Offer<br>做自己热爱的事</h3>
+    </div>
+    <div class="future-card" data-future="2" role="button" tabindex="0" aria-label="打开甜甜的恋爱未来愿望">
+      <i class="fa fa-heart-o"></i>
+      <h3>遇到对的人<br>谈甜甜的恋爱</h3>
+    </div>
+    <div class="future-card" data-future="3" role="button" tabindex="0" aria-label="打开温馨小窝未来愿望">
+      <i class="fa fa-home"></i>
+      <h3>拥有属于自己的<br>温馨小窝</h3>
+    </div>
+    <div class="future-card" data-future="4" role="button" tabindex="0" aria-label="打开保持童心未来愿望">
+      <i class="fa fa-smile-o"></i>
+      <h3>保持童心<br>永远做自己</h3>
+    </div>
+    <div class="future-card" data-future="5" role="button" tabindex="0" aria-label="打开成为理想中的大人未来愿望">
+      <i class="fa fa-star-o"></i>
+      <h3>成为小时候<br>想成为的那种大人</h3>
+    </div>
+  </div>
+
+  <p class="title-font future-ending">
+    你的未来，未完待续......
+  </p>
+
+  <!-- 页脚（内嵌至最后一页以支持移动端滚动） -->
+  <div class="final-footer">
+    <p class="final-brand">🎈 童心未泯，六一快乐 🎈</p>
+    <p class="final-copy">你的大学好朋友 <strong class="hero-name">一米八的大帅哥</strong></p>
+    <p class="final-date">2026 年 6 月 1 日</p>
+    <p class="final-note">愿你永远是那个开心快乐的大朋友 ❤️</p>
+    <p class="to-be-continued">未完待续…</p>
+  </div>
+</section>
+
+</main><!-- /page-wrapper -->
+
+<script src="assets/js/pageController.js" defer></script>
+<script src="assets/js/modalController.js" defer></script>
+<script src="assets/js/musicController.js" defer></script>
+<script src="assets/js/cardController.js" defer></script>
+<script src="assets/js/typewriter.js" defer></script>
+<script src="assets/js/game.js" defer></script>
+<script src="assets/js/effects.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

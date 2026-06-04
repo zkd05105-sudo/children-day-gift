@@ -1,0 +1,262 @@
+/*
+  Responsive layout, safe-area support and motion reduction.
+*/
+@media (max-width: 768px) {
+  .section {
+    justify-content: flex-start;
+    padding: 50px 14px 40px;
+  }
+
+  .memory-card {
+    padding: 20px 14px;
+  }
+
+  .memory-card i {
+    font-size: 2.2rem;
+  }
+
+  .memory-card h3 {
+    font-size: 0.9rem;
+  }
+
+  .flip-card {
+    max-width: 100%;
+    height: 200px;
+  }
+
+  .typewriter-line {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .typewriter-container {
+    padding: 24px 16px;
+  }
+
+  #gameCanvas {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .btn-primary {
+    padding: 14px 30px;
+    font-size: 1rem;
+  }
+
+  .page-indicator {
+    right: 8px;
+    gap: 10px;
+  }
+
+  .page-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .nav-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .nav-btn i {
+    font-size: 1.1rem;
+  }
+
+  .nav-btn-prev {
+    right: 78px;
+    bottom: 24px;
+  }
+
+  .nav-btn-next {
+    right: 22px;
+    bottom: 24px;
+  }
+
+  .nav-hint {
+    display: none;
+  }
+
+  .card-modal {
+    max-width: 95%;
+    max-height: 75vh;
+  }
+
+  .card-modal .modal-img {
+    height: 160px;
+  }
+
+  .card-modal .modal-body {
+    padding: 18px;
+  }
+
+  .card-modal .modal-close {
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .modal-img span {
+    font-size: 3.5rem !important;
+  }
+
+  .future-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  #section6 .future-card {
+    padding: 22px 14px;
+  }
+
+  #section6 .future-card i {
+    font-size: 2.2rem;
+  }
+
+  .section .memory-card,
+  .section .future-card,
+  .section .flip-card {
+    transform: translateY(15px);
+  }
+
+  .float-decor {
+    animation-duration: calc(var(--fdur) * 2) !important;
+  }
+
+  @keyframes cardFadeIn {
+    0% { opacity: 0; transform: translateY(15px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    justify-content: flex-start;
+    padding: 44px 10px 32px;
+  }
+
+  .memory-card {
+    margin-bottom: 0;
+    padding: 16px 10px;
+    border-radius: var(--radius-md);
+  }
+
+  .memory-card i {
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+  }
+
+  .future-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #section6 .future-card {
+    padding: 18px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  #section6 .future-card i {
+    margin-bottom: 8px;
+    font-size: 1.8rem;
+  }
+
+  .page-indicator {
+    right: 4px;
+    gap: 8px;
+  }
+
+  .page-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .nav-btn i {
+    font-size: 1rem;
+  }
+
+  .nav-btn-prev {
+    right: 68px;
+    bottom: 16px;
+  }
+
+  .nav-btn-next {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .game-controls {
+    font-size: 0.75rem;
+  }
+
+  .game-controls kbd {
+    padding: 1px 6px;
+  }
+
+  .card-modal {
+    border-radius: var(--radius-md);
+  }
+
+  .card-modal .modal-img {
+    height: 130px;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .nav-btn-prev,
+  .nav-btn-next {
+    bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .page-indicator {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .section {
+    transition: opacity 0.4s ease !important;
+  }
+
+  .section.next,
+  .section.prev,
+  .section.sliding-out-left,
+  .section.sliding-out-right,
+  .section.sliding-in,
+  .section.sliding-in-right,
+  .section.sliding-in-from-left {
+    transform: none !important;
+  }
+
+  .section.sliding-out-left,
+  .section.sliding-out-right {
+    opacity: 0;
+  }
+
+  .section.sliding-in,
+  .section.sliding-in-right,
+  .section.sliding-in-from-left {
+    opacity: 1;
+  }
+}

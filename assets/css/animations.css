@@ -1,0 +1,410 @@
+/*
+  Animations and decorative effects.
+*/
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 50px;
+  border-radius: 50px;
+  background: #ffffff;
+  opacity: 0.7;
+  will-change: transform;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.cloud::before {
+  top: -25px;
+  left: 25px;
+  width: 50px;
+  height: 50px;
+}
+
+.cloud::after {
+  top: -35px;
+  left: 50px;
+  width: 70px;
+  height: 70px;
+}
+
+.rainbow {
+  position: absolute;
+  width: 200px;
+  height: 100px;
+  border-radius: 100px 100px 0 0;
+  opacity: 0.15;
+  background: linear-gradient(to bottom, #ff000000 0%, #ff6347 20%, #ffd700 40%, #87ceeb 60%, #7b68ee 80%, transparent 100%);
+  will-change: transform;
+}
+
+.candy {
+  position: absolute;
+  font-size: 2rem;
+  animation: floatCandy 6s infinite ease-in-out;
+  will-change: transform;
+}
+
+.star {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+#section4 .star {
+  animation: twinkleRotate 6s infinite ease-in-out;
+}
+
+.game-float-candy {
+  position: absolute;
+  z-index: 0;
+  font-size: 1.8rem;
+  opacity: 0.25;
+  pointer-events: none;
+  animation: gameCandyFloat 4s infinite ease-in-out;
+  will-change: transform;
+}
+
+.nostalgia-float {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  animation: nostalgiaDrift 8s infinite ease-in-out;
+  will-change: transform;
+}
+
+.confetti-particle {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  animation: confettiFloat 7s infinite ease-in-out;
+  will-change: transform, opacity;
+}
+
+.float-decor {
+  position: absolute;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  animation: floatDecor linear infinite;
+  will-change: transform, opacity;
+}
+
+.explosion-particle {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.explosion-particle.enhanced {
+  animation: particleFlyEnhanced 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.trail-star {
+  position: fixed;
+  z-index: 99999;
+  color: var(--color-yellow);
+  pointer-events: none;
+  animation: trailFade 1s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.balloon {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  animation: balloonUp 3s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.bubble {
+  position: fixed;
+  z-index: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(135, 206, 235, 0.3), rgba(255, 215, 0, 0.15));
+  pointer-events: none;
+  animation: bubbleRise linear infinite;
+  will-change: transform, opacity;
+}
+
+.catch-particle {
+  position: fixed;
+  z-index: 10001;
+  font-weight: 700;
+  pointer-events: none;
+  animation: catchBurst 0.7s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.catch-glow {
+  position: fixed;
+  z-index: 10000;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: glowBurst 0.5s ease-out forwards;
+}
+
+.catch-glow-good {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.6), transparent 70%);
+}
+
+.catch-glow-bad {
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.5), transparent 70%);
+}
+
+.confetti-burst {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  animation: confettiFall 3s ease-out forwards;
+}
+
+.section .memory-card,
+.section .future-card,
+.section .flip-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section.active .memory-card,
+.section.active .future-card,
+.section.active .flip-card {
+  opacity: 1;
+  transform: translateY(0);
+  animation: cardFadeIn 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.section.active .memory-card:nth-child(1),
+.section.active .future-card:nth-child(1),
+.section.active .flip-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.section.active .memory-card:nth-child(2),
+.section.active .future-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.section.active .flip-card:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.section.active .memory-card:nth-child(3),
+.section.active .future-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.section.active .flip-card:nth-child(3) {
+  animation-delay: 0.31s;
+}
+
+.section.active .memory-card:nth-child(4),
+.section.active .future-card:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.section.active .memory-card:nth-child(5),
+.section.active .future-card:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.section.active .memory-card:nth-child(6),
+.section.active .future-card:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+.section.active .memory-card:nth-child(7) {
+  animation-delay: 0.35s;
+}
+
+.section.active .memory-card:nth-child(8) {
+  animation-delay: 0.4s;
+}
+
+#section1 #postExplode h1,
+#section1 #postExplode p,
+#section1 #postExplode button {
+  animation: textSlideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+#section5.active #gameCanvas {
+  animation: canvasZoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body.no-anim .section,
+body.no-anim .memory-card::after,
+body.no-anim .explosion-particle,
+body.no-anim .trail-star,
+body.no-anim .balloon,
+body.no-anim .bubble,
+body.no-anim .catch-particle,
+body.no-anim .game-float-candy,
+body.no-anim .nostalgia-float,
+body.no-anim .nav-btn,
+body.no-anim .future-card::after,
+body.no-anim .float-decor {
+  animation: none !important;
+  transition: none !important;
+}
+
+@keyframes navBreathe {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 4px 16px rgba(255, 99, 71, 0.3); }
+  50% { box-shadow: 0 4px 28px rgba(255, 99, 71, 0.6); }
+}
+
+@keyframes floatCandy {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(15deg); }
+}
+
+@keyframes floatCloud {
+  0% { transform: translateX(-150px); }
+  100% { transform: translateX(calc(100vw + 150px)); }
+}
+
+@keyframes floatCloudSlow {
+  0% { transform: translateX(calc(100vw + 150px)); }
+  100% { transform: translateX(-150px); }
+}
+
+@keyframes bouncePackage {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-20px) scale(1.05); }
+  50% { transform: translateY(0) scale(1); }
+  70% { transform: translateY(-10px) scale(1.02); }
+}
+
+@keyframes bounceLabel {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes particleFlyEnhanced {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+  15% { opacity: 1; transform: translate(calc(var(--dx) * 0.2), calc(var(--dy) * 0.2)) scale(1.2); }
+  40% { opacity: 0.9; transform: translate(calc(var(--dx) * 0.6), calc(var(--dy) * 0.6)) scale(0.9); }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+@keyframes modalIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes typeBlink {
+  0%, 50% { border-color: var(--color-yellow); }
+  51%, 100% { border-color: transparent; }
+}
+
+@keyframes twinkleRotate {
+  0%, 100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+  25% { opacity: 0.7; transform: scale(1.2) rotate(3deg); }
+  50% { opacity: 1; transform: scale(1.5) rotate(0deg); }
+  75% { opacity: 0.7; transform: scale(1.2) rotate(-3deg); }
+}
+
+@keyframes gameCandyFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  33% { transform: translateY(-18px) rotate(12deg) scale(1.1); }
+  66% { transform: translateY(-8px) rotate(-8deg) scale(0.95); }
+}
+
+@keyframes nostalgiaDrift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(40px, -25px) rotate(10deg); }
+  50% { transform: translate(-20px, -50px) rotate(-5deg); }
+  75% { transform: translate(-35px, -15px) rotate(8deg); }
+}
+
+@keyframes confettiFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+  25% { transform: translateY(-40px) rotate(90deg); opacity: 0.7; }
+  50% { transform: translateY(-20px) rotate(180deg); opacity: 0.5; }
+  75% { transform: translateY(-50px) rotate(270deg); opacity: 0.6; }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes trailFade {
+  0% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.3) translateY(-20px); }
+}
+
+@keyframes balloonUp {
+  0% { opacity: 1; transform: translateY(0) translateX(0) scale(0.5); }
+  50% { opacity: 0.9; transform: translateY(-300px) translateX(30px) scale(1); }
+  100% { opacity: 0; transform: translateY(-700px) translateX(-20px) scale(0.3); }
+}
+
+@keyframes bubbleRise {
+  0% { opacity: 0.6; transform: translateY(100vh) translateX(0) scale(0); }
+  50% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-10vh) translateX(40px) scale(1); }
+}
+
+@keyframes catchBurst {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+  100% { opacity: 0; transform: translate(var(--cx), var(--cy)) scale(1.3); }
+}
+
+@keyframes glowBurst {
+  0% { opacity: 1; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+@keyframes rewardPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.04); }
+}
+
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+@keyframes cardFadeIn {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes textSlideUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes canvasZoomIn {
+  0% { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floatDecor {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.6); }
+  10% { opacity: 0.35; }
+  80% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-120px) rotate(25deg) scale(1); }
+}

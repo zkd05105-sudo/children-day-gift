@@ -1,0 +1,166 @@
+/*
+  Base styles: variables, reset, body, typography, buttons and helpers.
+*/
+:root {
+  --color-yellow: #FFD700;
+  --color-blue: #87CEEB;
+  --color-red: #FF6347;
+  --color-green: #4CAF50;
+  --color-text: #333333;
+  --color-text-muted: #666666;
+  --color-text-soft: #888888;
+  --color-surface: #ffffff;
+  --color-dark: #1a1a2e;
+  --macaron-pink: #FFE6E6;
+  --macaron-blue: #E6F7FF;
+  --macaron-green: #E6FFE6;
+  --radius-sm: 8px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.07);
+  --shadow-lift: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-dialog: 0 20px 60px rgba(0, 0, 0, 0.3);
+  --transition-speed: 650ms;
+  --typewriter-speed: 1.26s;
+  --focus-ring: 0 0 0 4px rgba(255, 215, 0, 0.36);
+
+  /* Backward-compatible aliases used by the original page. */
+  --yellow: var(--color-yellow);
+  --blue: var(--color-blue);
+  --red: var(--color-red);
+  --text: var(--color-text);
+  --text-light: var(--color-text-muted);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  color: var(--color-text);
+  cursor: default;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  font-family: "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  appearance: none;
+}
+
+button:focus-visible,
+.page-dot:focus-visible,
+.flip-card:focus-visible,
+.memory-card:focus-visible,
+.future-card:focus-visible {
+  outline: 3px solid rgba(255, 215, 0, 0.75);
+  outline-offset: 4px;
+  box-shadow: var(--focus-ring);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+.memory-card h3,
+.flip-card-front h3,
+.btn-primary,
+p {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.title-font {
+  font-family: "ZCOOL KuaiLe", "Ma Shan Zheng", "PingFang SC", sans-serif;
+}
+
+.btn-primary,
+.btn-secondary {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, box-shadow;
+}
+
+.btn-primary {
+  padding: 16px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-red), #ff7a59);
+  box-shadow: 0 8px 26px rgba(255, 99, 71, 0.32);
+  font-size: 1.1rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(255, 99, 71, 0.45);
+}
+
+.btn-primary:active {
+  transform: scale(0.94);
+  box-shadow: 0 2px 8px rgba(255, 99, 71, 0.2);
+}
+
+.btn-secondary {
+  padding: 14px 36px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-yellow), #ffb347);
+  box-shadow: 0 8px 26px rgba(255, 215, 0, 0.35);
+  font-size: 1rem;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(255, 215, 0, 0.5);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cccccc;
+  border-radius: 3px;
+}
